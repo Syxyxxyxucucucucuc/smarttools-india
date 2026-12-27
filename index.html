@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartTools India - Free online EMI Calculator, SIP Calculator, GST Calculator, Exam Age Calculator, and Instant UPI QR Code Generator for India.">
+    <title>SmartTools India — Free Finance & Utility Calculators</title>
+
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp English & Hindi UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- QRCode.js CDN for Instant Scannable QR & UPI QR Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- =====================================================================
+         MONETIZATION STEP 1: GOOGLE ADSENSE AUTO-ADS / VERIFICATION SCRIPT
+         Paste your Google AdSense <script async src="..."></script> tag
+         right below this comment before submitting your site for approval.
+    ====================================================================== -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth custom range sliders for Fintech feel */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].emerald-slider::-webkit-slider-thumb {
+            background: #059669;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+        }
+
+        /* Hide scrollbar on horizontal tab bar for clean mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* SVG Donut chart smooth transition */
+        .donut-segment {
+            transition: stroke-dasharray 0.35s ease, stroke-dashoffset 0.35s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-bold shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-lg font-extrabold tracking-tight text-slate-900">SmartTools<span class="text-indigo-600">India</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">100% Free</span>
+                </div>
+            </a>
+
+            <!-- Right Controls: Language Toggle + Owner Guide shortcut -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="langToggleBtn" onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition border border-slate-200" aria-label="Toggle Language">
+                    <span id="langBadgeEN" class="text-indigo-600 font-bold">EN</span>
+                    <span class="text-slate-400">/</span>
+                    <span id="langBadgeHI" class="text-slate-500">हिं</span>
+                </button>
+                <a href="#deals-section" class="hidden sm:inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition border border-indigo-200">
+                    <span data-i18n="navDeals">Best Offers</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Hero Compact Intro -->
+        <div class="text-center max-w-2xl mx-auto mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="heroTitle">
+                Smart Finance & Daily Utility Calculators
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-slate-600" data-i18n="heroSubtitle">
+                Fast, accurate, and free Indian calculators for EMI, SIP, GST, Exam Age, and Instant UPI QR Codes.
+            </p>
+        </div>
+
+        <!-- =================================================================
+             AD SLOT 1: TOP BANNER (Google AdSense Responsive Display Ad)
+             Replace the inner placeholder div with your <ins class="adsbygoogle"> code.
+        ================================================================== -->
+        <div class="mb-6">
+            <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-3 text-center">
+                <span class="block text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1">Advertisement</span>
+                <div class="h-16 sm:h-20 flex items-center justify-center bg-slate-50 rounded-xl text-xs text-slate-400">
+                    Top Responsive Banner Ad Slot (728x90 / Mobile 320x50) — Paste AdSense Code Here
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TOOL TAB NAVIGATION ==================== -->
+        <div class="mb-6">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" role="tablist" aria-label="Calculator Tools">
+                <button onclick="switchTab('emi')" id="tab-emi" role="tab" aria-selected="true" class="tool-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-indigo-600 text-white shadow-sm">
+                    <span>🏠</span> <span data-i18n="tabEmi">EMI Calculator</span>
+                </button>
+                <button onclick="switchTab('sip')" id="tab-sip" role="tab" aria-selected="false" class="tool-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    <span>📈</span> <span data-i18n="tabSip">SIP Calculator</span>
+                </button>
+                <button onclick="switchTab('gst')" id="tab-gst" role="tab" aria-selected="false" class="tool-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    <span>🧾</span> <span data-i18n="tabGst">GST Calculator</span>
+                </button>
+                <button onclick="switchTab('age')" id="tab-age" role="tab" aria-selected="false" class="tool-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    <span>🎂</span> <span data-i18n="tabAge">Exam Age</span>
+                </button>
+                <button onclick="switchTab('qr')" id="tab-qr" role="tab" aria-selected="false" class="tool-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    <span>📱</span> <span data-i18n="tabQr">UPI & QR Code</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== TOOL PANELS CONTAINER ==================== -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 mb-8">
+
+            <!-- ==================== 1. EMI CALCULATOR ==================== -->
+            <section id="panel-emi" class="tool-panel">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900" data-i18n="emiTitle">Loan EMI Calculator</h2>
+                        <p class="text-xs sm:text-sm text-slate-500" data-i18n="emiSub">Calculate Home Loan, Car Loan, or Personal Loan EMI instantly</p>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">₹ INR Format</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Inputs -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Loan Amount -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="emiAmountInput" class="text-sm font-semibold text-slate-700" data-i18n="loanAmount">Loan Amount (₹)</label>
+                                <div class="flex items-center bg-indigo-50/70 border border-indigo-200 rounded-xl px-3 py-1.5">
+                                    <span class="text-indigo-700 font-bold text-sm mr-1">₹</span>
+                                    <input type="number" id="emiAmountInput" value="500000" min="10000" max="50000000" step="10000" class="w-28 bg-transparent text-right font-bold text-indigo-700 text-sm focus:outline-none">
+                                </div>
+                            </div>
+                            <input type="range" id="emiAmountSlider" min="50000" max="10000000" step="25000" value="500000" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>₹50K</span><span>₹50L</span><span>₹1Cr</span>
+                            </div>
+                        </div>
+
+                        <!-- Interest Rate -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="emiRateInput" class="text-sm font-semibold text-slate-700" data-i18n="interestRate">Interest Rate (% p.a.)</label>
+                                <div class="flex items-center bg-indigo-50/70 border border-indigo-200 rounded-xl px-3 py-1.5">
+                                    <input type="number" id="emiRateInput" value="9.5" min="1" max="30" step="0.1" class="w-16 bg-transparent text-right font-bold text-indigo-700 text-sm focus:outline-none">
+                                    <span class="text-indigo-700 font-bold text-sm ml-1">%</span>
+                                </div>
+                            </div>
+                            <input type="range" id="emiRateSlider" min="1" max="24" step="0.1" value="9.5" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>1%</span><span>12%</span><span>24%</span>
+                            </div>
+                        </div>
+
+                        <!-- Tenure -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="emiTenureInput" class="text-sm font-semibold text-slate-700" data-i18n="loanTenure">Loan Tenure (Years)</label>
+                                <div class="flex items-center bg-indigo-50/70 border border-indigo-200 rounded-xl px-3 py-1.5">
+                                    <input type="number" id="emiTenureInput" value="5" min="1" max="30" step="1" class="w-14 bg-transparent text-right font-bold text-indigo-700 text-sm focus:outline-none">
+                                    <span class="text-indigo-700 font-bold text-sm ml-1">Yr</span>
+                                </div>
+                            </div>
+                            <input type="range" id="emiTenureSlider" min="1" max="30" step="1" value="5" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>1 Yr</span><span>15 Yr</span><span>30 Yr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results & Donut Chart -->
+                    <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200/70 flex flex-col items-center">
+                        <!-- Monthly EMI Highlight -->
+                        <div class="text-center mb-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="monthlyEmi">Monthly EMI</p>
+                            <p id="emiMonthlyOutput" class="text-3xl font-extrabold text-indigo-600 mt-1">₹10,501</p>
+                        </div>
+
+                        <!-- SVG Donut Chart -->
+                        <div class="relative w-40 h-40 my-2">
+                            <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
+                                <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="3.6"></circle>
+                                <circle id="emiDonutPrincipal" class="donut-segment" cx="18" cy="18" r="15.915" fill="transparent" stroke="#4f46e5" stroke-width="3.6" stroke-dasharray="75 25" stroke-dashoffset="0"></circle>
+                                <circle id="emiDonutInterest" class="donut-segment" cx="18" cy="18" r="15.915" fill="transparent" stroke="#10b981" stroke-width="3.6" stroke-dasharray="25 75" stroke-dashoffset="-75"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span class="text-[10px] font-semibold text-slate-400 uppercase">Total</span>
+                                <span id="emiChartTotal" class="text-xs font-bold text-slate-800">₹6.30L</span>
+                            </div>
+                        </div>
+
+                        <!-- Legend & Breakdown -->
+                        <div class="w-full space-y-2.5 mt-4 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Principal Amount</span>
+                                <span id="emiPrincipalOutput" class="font-bold text-slate-800">₹5,00,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Total Interest</span>
+                                <span id="emiInterestOutput" class="font-bold text-emerald-600">₹1,30,056</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                                <span class="font-semibold text-slate-700">Total Payable</span>
+                                <span id="emiTotalOutput" class="font-extrabold text-slate-900">₹6,30,056</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 2. SIP CALCULATOR ==================== -->
+            <section id="panel-sip" class="tool-panel hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900" data-i18n="sipTitle">Mutual Fund SIP Calculator</h2>
+                        <p class="text-xs sm:text-sm text-slate-500" data-i18n="sipSub">Estimate wealth creation through monthly Systematic Investment Plans</p>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">Wealth Builder</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Inputs -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Monthly Investment -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="sipAmountInput" class="text-sm font-semibold text-slate-700">Monthly Investment (₹)</label>
+                                <div class="flex items-center bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-1.5">
+                                    <span class="text-emerald-700 font-bold text-sm mr-1">₹</span>
+                                    <input type="number" id="sipAmountInput" value="5000" min="500" max="500000" step="500" class="w-24 bg-transparent text-right font-bold text-emerald-700 text-sm focus:outline-none">
+                                </div>
+                            </div>
+                            <input type="range" id="sipAmountSlider" min="500" max="100000" step="500" value="5000" class="w-full emerald-slider">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>₹500</span><span>₹50,000</span><span>₹1,00,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Expected Return Rate -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="sipRateInput" class="text-sm font-semibold text-slate-700">Expected Return Rate (% p.a.)</label>
+                                <div class="flex items-center bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-1.5">
+                                    <input type="number" id="sipRateInput" value="12" min="1" max="30" step="0.5" class="w-16 bg-transparent text-right font-bold text-emerald-700 text-sm focus:outline-none">
+                                    <span class="text-emerald-700 font-bold text-sm ml-1">%</span>
+                                </div>
+                            </div>
+                            <input type="range" id="sipRateSlider" min="1" max="30" step="0.5" value="12" class="w-full emerald-slider">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>1%</span><span>15%</span><span>30%</span>
+                            </div>
+                        </div>
+
+                        <!-- Time Period -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="sipYearsInput" class="text-sm font-semibold text-slate-700">Time Period (Years)</label>
+                                <div class="flex items-center bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-1.5">
+                                    <input type="number" id="sipYearsInput" value="10" min="1" max="40" step="1" class="w-14 bg-transparent text-right font-bold text-emerald-700 text-sm focus:outline-none">
+                                    <span class="text-emerald-700 font-bold text-sm ml-1">Yr</span>
+                                </div>
+                            </div>
+                            <input type="range" id="sipYearsSlider" min="1" max="40" step="1" value="10" class="w-full emerald-slider">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>1 Yr</span><span>20 Yr</span><span>40 Yr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results & Donut Chart -->
+                    <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200/70 flex flex-col items-center">
+                        <div class="text-center mb-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Future Value</p>
+                            <p id="sipTotalOutput" class="text-3xl font-extrabold text-emerald-600 mt-1">₹11,61,695</p>
+                        </div>
+
+                        <!-- SVG Donut Chart -->
+                        <div class="relative w-40 h-40 my-2">
+                            <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
+                                <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="3.6"></circle>
+                                <circle id="sipDonutInvested" class="donut-segment" cx="18" cy="18" r="15.915" fill="transparent" stroke="#4f46e5" stroke-width="3.6" stroke-dasharray="52 48" stroke-dashoffset="0"></circle>
+                                <circle id="sipDonutReturns" class="donut-segment" cx="18" cy="18" r="15.915" fill="transparent" stroke="#10b981" stroke-width="3.6" stroke-dasharray="48 52" stroke-dashoffset="-52"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span class="text-[10px] font-semibold text-slate-400 uppercase">Gain</span>
+                                <span id="sipGainPercent" class="text-xs font-bold text-emerald-600">+94%</span>
+                            </div>
+                        </div>
+
+                        <!-- Breakdown -->
+                        <div class="w-full space-y-2.5 mt-4 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Invested Amount</span>
+                                <span id="sipInvestedOutput" class="font-bold text-slate-800">₹6,00,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Est. Returns</span>
+                                <span id="sipReturnsOutput" class="font-bold text-emerald-600">₹5,61,695</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. GST CALCULATOR ==================== -->
+            <section id="panel-gst" class="tool-panel hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900" data-i18n="gstTitle">Indian GST Calculator</h2>
+                        <p class="text-xs sm:text-sm text-slate-500" data-i18n="gstSub">Add or remove GST with automatic CGST & SGST breakdown</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Inputs -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <!-- Mode Toggle -->
+                        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl">
+                            <button id="gstAddBtn" onclick="setGstMode('add')" class="py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+                                + Add GST (Exclusive)
+                            </button>
+                            <button id="gstRemoveBtn" onclick="setGstMode('remove')" class="py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                                - Remove GST (Inclusive)
+                            </button>
+                        </div>
+
+                        <!-- Amount Input -->
+                        <div>
+                            <label for="gstAmountInput" class="block text-sm font-semibold text-slate-700 mb-2">Enter Amount (₹)</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">₹</span>
+                                <input type="number" id="gstAmountInput" value="10000" min="0" step="any" class="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none font-bold text-slate-900 text-lg">
+                            </div>
+                        </div>
+
+                        <!-- Quick GST Rate Buttons -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Select GST Slab (%)</label>
+                            <div class="grid grid-cols-5 gap-2">
+                                <button onclick="setGstRate(3)" class="gst-rate-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition" data-rate="3">3%</button>
+                                <button onclick="setGstRate(5)" class="gst-rate-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition" data-rate="5">5%</button>
+                                <button onclick="setGstRate(12)" class="gst-rate-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition" data-rate="12">12%</button>
+                                <button onclick="setGstRate(18)" class="gst-rate-btn py-2.5 rounded-xl text-sm font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition" data-rate="18">18%</button>
+                                <button onclick="setGstRate(28)" class="gst-rate-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition" data-rate="28">28%</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GST Results -->
+                    <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-6 border border-slate-200/70 space-y-4">
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+                            <span class="text-sm text-slate-600 font-medium">Net Amount (Excl. GST)</span>
+                            <span id="gstNetOutput" class="text-lg font-bold text-slate-900">₹10,000.00</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <p class="text-xs text-slate-500 font-medium">CGST (<span id="cgstRateLabel">9</span>%)</p>
+                                <p id="gstCgstOutput" class="text-base font-bold text-indigo-600 mt-0.5">₹900.00</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <p class="text-xs text-slate-500 font-medium">SGST (<span id="sgstRateLabel">9</span>%)</p>
+                                <p id="gstSgstOutput" class="text-base font-bold text-indigo-600 mt-0.5">₹900.00</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pt-1">
+                            <span class="text-sm text-slate-600 font-medium">Total GST (<span id="totalGstRateLabel">18</span>%)</span>
+                            <span id="gstTotalTaxOutput" class="text-base font-bold text-emerald-600">₹1,800.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3 border-t border-slate-200">
+                            <span class="text-base font-bold text-slate-800">Final Gross Amount</span>
+                            <span id="gstFinalOutput" class="text-2xl font-extrabold text-slate-900">₹11,800.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 4. AGE CALCULATOR (EXAM FORMS) ==================== -->
+            <section id="panel-age" class="tool-panel hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900" data-i18n="ageTitle">Age Calculator (For Govt Exam Forms)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500" data-i18n="ageSub">Check exact age for SSC, UPSC, Railway, Banking, and State Exam forms</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="ageDobInput" class="block text-sm font-semibold text-slate-700 mb-2">Date of Birth (जन्म तिथि)</label>
+                        <input type="date" id="ageDobInput" value="2000-01-15" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none font-semibold text-slate-800">
+                    </div>
+                    <div>
+                        <label for="ageTargetInput" class="block text-sm font-semibold text-slate-700 mb-2">Calculate Age On (तारीख तक उम्र)</label>
+                        <input type="date" id="ageTargetInput" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none font-semibold text-slate-800">
+                    </div>
+                </div>
+
+                <!-- Inline Error Message (No alert()) -->
+                <div id="ageErrorBox" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+                    Date of Birth cannot be after the target date. Please select a valid date.
+                </div>
+
+                <!-- Age Result Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-3 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-2xl p-6 text-center shadow-sm">
+                        <p class="text-xs uppercase tracking-widest text-indigo-200 font-semibold">Exact Age</p>
+                        <p id="ageExactOutput" class="text-2xl sm:text-3xl font-extrabold mt-1">26 Years, 11 Months, 12 Days</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 text-center">
+                        <p class="text-xs text-slate-500 font-semibold uppercase">Total Days Lived</p>
+                        <p id="ageTotalDaysOutput" class="text-xl font-extrabold text-slate-900 mt-1">9,843</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 text-center">
+                        <p class="text-xs text-slate-500 font-semibold uppercase">Total Months</p>
+                        <p id="ageTotalMonthsOutput" class="text-xl font-extrabold text-slate-900 mt-1">323</p>
+                    </div>
+                    <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200/80 text-center">
+                        <p class="text-xs text-emerald-700 font-semibold uppercase">Next Birthday In</p>
+                        <p id="ageNextBdayOutput" class="text-xl font-extrabold text-emerald-700 mt-1">19 Days</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 5. INSTANT QR & UPI GENERATOR ==================== -->
+            <section id="panel-qr" class="tool-panel hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900" data-i18n="qrTitle">Instant QR & UPI Payment QR Generator</h2>
+                        <p class="text-xs sm:text-sm text-slate-500" data-i18n="qrSub">Create scannable QR codes for Websites, Text, or GPay / PhonePe / Paytm UPI</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- QR Inputs -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Mode Switch -->
+                        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl">
+                            <button id="qrModeTextBtn" onclick="setQrMode('text')" class="py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+                                🌐 Website / Text
+                            </button>
+                            <button id="qrModeUpiBtn" onclick="setQrMode('upi')" class="py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                                💸 UPI Payment QR
+                            </button>
+                        </div>
+
+                        <!-- Website / Text Fields -->
+                        <div id="qrTextFields" class="space-y-4">
+                            <div>
+                                <label for="qrTextInput" class="block text-sm font-semibold text-slate-700 mb-2">Enter URL or Text</label>
+                                <textarea id="qrTextInput" rows="3" placeholder="https://yourwebsite.com or any text..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-medium text-slate-800">https://smarttoolsindia.in</textarea>
+                            </div>
+                        </div>
+
+                        <!-- UPI Fields -->
+                        <div id="qrUpiFields" class="hidden space-y-4">
+                            <div>
+                                <label for="qrUpiId" class="block text-sm font-semibold text-slate-700 mb-1.5">UPI ID (VPA) <span class="text-red-500">*</span></label>
+                                <input type="text" id="qrUpiId" placeholder="e.g. yourname@okicici or 9876543210@ybl" value="shopname@upi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-semibold text-slate-800">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="qrUpiName" class="block text-sm font-semibold text-slate-700 mb-1.5">Payee / Shop Name</label>
+                                    <input type="text" id="qrUpiName" placeholder="e.g. Sharma Kirana Store" value="SmartTools India" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-semibold text-slate-800">
+                                </div>
+                                <div>
+                                    <label for="qrUpiAmount" class="block text-sm font-semibold text-slate-700 mb-1.5">Amount ₹ (Optional)</label>
+                                    <input type="number" id="qrUpiAmount" placeholder="Leave blank for any amount" min="1" step="any" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-semibold text-slate-800">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="generateQRCode()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                            Generate QR Code
+                        </button>
+                    </div>
+
+                    <!-- QR Preview & Download -->
+                    <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col items-center text-center">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-4">
+                            <div id="qrcodeContainer" class="flex items-center justify-center"></div>
+                        </div>
+                        <p id="qrCaption" class="text-xs text-slate-500 font-medium mb-4 break-all max-w-xs">Scan with any camera or UPI app</p>
+                        <button onclick="downloadQRCode()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            Download QR (PNG)
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             AD SLOT 2: IN-CONTENT RECTANGLE (High CTR Placement)
+             Paste your Google AdSense In-Article / Display Ad code below.
+        ================================================================== -->
+        <div class="mb-10">
+            <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-4 text-center">
+                <span class="block text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1.5">Advertisement</span>
+                <div class="h-24 sm:h-28 flex items-center justify-center bg-slate-50 rounded-xl text-xs text-slate-400">
+                    In-Content High-Visibility Ad Slot (Responsive Rectangle) — Paste AdSense Code Here
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             MONETIZATION SECTION: AFFILIATE DEALS & OFFERS
+             Replace the href="#" links below with your Amazon Associates,
+             EarnKaro, Cuelinks, Groww/Upstox, or Credit Card referral links!
+        ================================================================== -->
+        <section id="deals-section" class="mb-12">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900" data-i18n="dealsTitle">Recommended Financial & Shopping Offers</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Handpicked deals to help you save and grow your money</p>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Partner Links</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Affiliate Card 1: Demat Account -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl">📊</span>
+                            <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">₹0 AMC</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base">Open Free Demat Account</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Start your Mutual Fund SIP or Stock Market journey in 5 minutes with zero account opening fees.
+                        </p>
+                    </div>
+                    <!-- AFFILIATE LINK 1: Paste your Demat Referral / EarnKaro link in href -->
+                    <a href="#affiliate-demat-link" target="_blank" rel="nofollow sponsored noopener" class="mt-5 block w-full text-center py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white font-bold text-xs transition">
+                        Open Free Account →
+                    </a>
+                </div>
+
+                <!-- Affiliate Card 2: Amazon Budget Electronics -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl">🛍️</span>
+                            <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Up to 60% Off</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base">Top Budget Electronics</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Best-selling smartphones, TWS earbuds, smartwatches, and student laptops on Amazon India.
+                        </p>
+                    </div>
+                    <!-- AFFILIATE LINK 2: Paste your Amazon Associates link in href -->
+                    <a href="#affiliate-amazon-link" target="_blank" rel="nofollow sponsored noopener" class="mt-5 block w-full text-center py-2.5 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-800 hover:text-white font-bold text-xs transition">
+                        Check Today's Deals →
+                    </a>
+                </div>
+
+                <!-- Affiliate Card 3: Zero-Fee Credit Card / Savings -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl">💳</span>
+                            <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Lifetime Free</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base">Zero-Fee Credit Card</h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Earn 5% cashback on UPI, utility bills, and online shopping with zero joining or annual fee.
+                        </p>
+                    </div>
+                    <!-- AFFILIATE LINK 3: Paste your BankSathi / EarnKaro / Credit Card link in href -->
+                    <a href="#affiliate-card-link" target="_blank" rel="nofollow sponsored noopener" class="mt-5 block w-full text-center py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold text-xs transition">
+                        Check Eligibility →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEO & ADSENSE APPROVAL: HOW TO USE & FAQS ==================== -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mb-10">
+            <h2 class="text-xl font-extrabold text-slate-900 mb-2">How to Use & Frequently Asked Questions</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mb-6">Helpful information about Indian financial calculations and utility tools.</p>
+
+            <div class="space-y-3" id="faqAccordion">
+                <!-- FAQ 1 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-semibold text-sm text-slate-800 hover:bg-slate-50 transition">
+                        <span>How is Monthly EMI calculated in India?</span>
+                        <span class="faq-icon text-indigo-600 font-bold text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        EMI (Equated Monthly Installment) is calculated using the standard reducing balance formula: <strong>EMI = [P × R × (1+R)^N] / [(1+R)^N - 1]</strong>, where P is the Principal Loan Amount, R is the monthly interest rate (Annual Rate ÷ 12 ÷ 100), and N is the loan tenure in months. Our calculator updates both Principal and Total Interest in real time.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-semibold text-sm text-slate-800 hover:bg-slate-50 transition">
+                        <span>How does a Mutual Fund SIP Calculator work?</span>
+                        <span class="faq-icon text-indigo-600 font-bold text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        A Systematic Investment Plan (SIP) allows you to invest a fixed amount every month in Mutual Funds. Our SIP calculator uses compound interest logic to estimate your total invested amount, estimated returns, and final maturity value based on your expected annual return rate.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-semibold text-sm text-slate-800 hover:bg-slate-50 transition">
+                        <span>What is the difference between Adding GST and Removing GST?</span>
+                        <span class="faq-icon text-indigo-600 font-bold text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <strong>Add GST (Exclusive):</strong> Used when your base price does not include tax, and you want to add 3%, 5%, 12%, 18%, or 28% GST on top.<br>
+                        <strong>Remove GST (Inclusive):</strong> Used when a bill already includes GST and you want to find the original net price and tax split into equal CGST and SGST parts.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-semibold text-sm text-slate-800 hover:bg-slate-50 transition">
+                        <span>Is the UPI QR Code Generator safe to use?</span>
+                        <span class="faq-icon text-indigo-600 font-bold text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Yes! 100% of the QR code generation happens directly inside your browser. We do not store your UPI ID, name, or any personal data on any server. The generated QR code follows the official NPCI UPI deep-link standard and works with Google Pay, PhonePe, Paytm, and BHIM.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             AD SLOT 3: BOTTOM BANNER (Google AdSense)
+        ================================================================== -->
+        <div class="mb-4">
+            <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-3 text-center">
+                <span class="block text-[10px] uppercase tracking-widest text-slate-400 font-semibold mb-1">Advertisement</span>
+                <div class="h-16 sm:h-20 flex items-center justify-center bg-slate-50 rounded-xl text-xs text-slate-400">
+                    Bottom Banner Ad Slot — Paste AdSense Code Here
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER (ADSENSE MANDATORY LINKS + OWNER GUIDE) ==================== -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-center sm:text-left">
+                    <p class="text-sm font-bold text-slate-900">SmartTools<span class="text-indigo-600">India</span></p>
+                    <p class="text-xs text-slate-500 mt-0.5">© <span id="footerYear">2026</span> SmartTools India. Made with ❤️ for India.</p>
+                </div>
+
+                <!-- Mandatory AdSense Policy Pages (Modals) -->
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600">
+                    <button onclick="openModal('about')" class="hover:text-indigo-600 transition">About Us</button>
+                    <button onclick="openModal('privacy')" class="hover:text-indigo-600 transition">Privacy Policy</button>
+                    <button onclick="openModal('disclaimer')" class="hover:text-indigo-600 transition">Disclaimer</button>
+                    <button onclick="openModal('contact')" class="hover:text-indigo-600 transition">Contact Us</button>
+                    <button onclick="openModal('owner')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+                        💡 Owner Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== REUSABLE MODAL POPUP ==================== -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 relative">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+                <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Title</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close modal">
+                    ✕
+                </button>
+            </div>
+            <div id="modalBody" class="text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+            <div class="mt-6 pt-3 border-t border-slate-100 text-right">
+                <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // =========================================================================
+        // 1. UTILITY FUNCTIONS (Indian Currency Formatting)
+        // =========================================================================
+        const formatINR = (num, decimals = 0) => {
+            if (isNaN(num) || !isFinite(num)) return '₹0';
+            return '₹' + Number(num).toLocaleString('en-IN', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        };
+
+        const formatCompactINR = (num) => {
+            if (num >= 10000000) return '₹' + (num / 10000000).toFixed(2) + 'Cr';
+            if (num >= 100000) return '₹' + (num / 100000).toFixed(2) + 'L';
+            if (num >= 1000) return '₹' + (num / 1000).toFixed(1) + 'K';
+            return '₹' + Math.round(num);
+        };
+
+        // =========================================================================
+        // 2. TAB NAVIGATION
+        // =========================================================================
+        function switchTab(toolId) {
+            // Hide all panels
+            document.querySelectorAll('.tool-panel').forEach(panel => panel.classList.add('hidden'));
+            // Show selected panel
+            const activePanel = document.getElementById('panel-' + toolId);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            // Reset tab styles
+            document.querySelectorAll('.tool-tab').forEach(tab => {
+                tab.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                tab.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                tab.setAttribute('aria-selected', 'false');
+            });
+
+            // Highlight active tab
+            const activeTab = document.getElementById('tab-' + toolId);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                activeTab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                activeTab.setAttribute('aria-selected', 'true');
+            }
+        }
+
+        // =========================================================================
+        // 3. EMI CALCULATOR LOGIC
+        // =========================================================================
+        const emiAmountInput = document.getElementById('emiAmountInput');
+        const emiAmountSlider = document.getElementById('emiAmountSlider');
+        const emiRateInput = document.getElementById('emiRateInput');
+        const emiRateSlider = document.getElementById('emiRateSlider');
+        const emiTenureInput = document.getElementById('emiTenureInput');
+        const emiTenureSlider = document.getElementById('emiTenureSlider');
+
+        function calculateEMI() {
+            const P = Math.max(0, parseFloat(emiAmountInput.value) || 0);
+            const annualRate = Math.max(0, parseFloat(emiRateInput.value) || 0);
+            const years = Math.max(1, parseFloat(emiTenureInput.value) || 1);
+
+            const n = years * 12;
+            const r = annualRate / 12 / 100;
+
+            let emi = 0;
+            if (r === 0) {
+                emi = P / n;
+            } else {
+                const factor = Math.pow(1 + r, n);
+                emi = (P * r * factor) / (factor - 1);
+            }
+
+            const totalPayable = emi * n;
+            const totalInterest = Math.max(0, totalPayable - P);
+
+            document.getElementById('emiMonthlyOutput').textContent = formatINR(Math.round(emi));
+            document.getElementById('emiPrincipalOutput').textContent = formatINR(Math.round(P));
+            document.getElementById('emiInterestOutput').textContent = formatINR(Math.round(totalInterest));
+            document.getElementById('emiTotalOutput').textContent = formatINR(Math.round(totalPayable));
+            document.getElementById('emiChartTotal').textContent = formatCompactINR(totalPayable);
+
+            // Update SVG Donut Chart
+            const principalPct = totalPayable > 0 ? (P / totalPayable) * 100 : 100;
+            const interestPct = 100 - principalPct;
+
+            const pCircle = document.getElementById('emiDonutPrincipal');
+            const iCircle = document.getElementById('emiDonutInterest');
+            pCircle.setAttribute('stroke-dasharray', `${principalPct} ${100 - principalPct}`);
+            iCircle.setAttribute('stroke-dasharray', `${interestPct} ${100 - interestPct}`);
+            iCircle.setAttribute('stroke-dashoffset', `-${principalPct}`);
+        }
+
+        // Sync EMI sliders & number inputs
+        emiAmountSlider.addEventListener('input', () => { emiAmountInput.value = emiAmountSlider.value; calculateEMI(); });
+        emiAmountInput.addEventListener('input', () => { emiAmountSlider.value = emiAmountInput.value; calculateEMI(); });
+        emiRateSlider.addEventListener('input', () => { emiRateInput.value = emiRateSlider.value; calculateEMI(); });
+        emiRateInput.addEventListener('input', () => { emiRateSlider.value = emiRateInput.value; calculateEMI(); });
+        emiTenureSlider.addEventListener('input', () => { emiTenureInput.value = emiTenureSlider.value; calculateEMI(); });
+        emiTenureInput.addEventListener('input', () => { emiTenureSlider.value = emiTenureInput.value; calculateEMI(); });
+
+        // =========================================================================
+        // 4. SIP CALCULATOR LOGIC
+        // =========================================================================
+        const sipAmountInput = document.getElementById('sipAmountInput');
+        const sipAmountSlider = document.getElementById('sipAmountSlider');
+        const sipRateInput = document.getElementById('sipRateInput');
+        const sipRateSlider = document.getElementById('sipRateSlider');
+        const sipYearsInput = document.getElementById('sipYearsInput');
+        const sipYearsSlider = document.getElementById('sipYearsSlider');
+
+        function calculateSIP() {
+            const P = Math.max(0, parseFloat(sipAmountInput.value) || 0);
+            const annualRate = Math.max(0, parseFloat(sipRateInput.value) || 0);
+            const years = Math.max(1, parseFloat(sipYearsInput.value) || 1);
+
+            const n = years * 12;
+            const i = annualRate / 12 / 100;
+            const invested = P * n;
+
+            let futureValue = 0;
+            if (i === 0) {
+                futureValue = invested;
+            } else {
+                futureValue = P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+            }
+
+            const estReturns = Math.max(0, futureValue - invested);
+            const gainPct = invested > 0 ? Math.round((estReturns / invested) * 100) : 0;
+
+            document.getElementById('sipTotalOutput').textContent = formatINR(Math.round(futureValue));
+            document.getElementById('sipInvestedOutput').textContent = formatINR(Math.round(invested));
+            document.getElementById('sipReturnsOutput').textContent = formatINR(Math.round(estReturns));
+            document.getElementById('sipGainPercent').textContent = `+${gainPct}%`;
+
+            // Update SVG Donut Chart
+            const investedPct = futureValue > 0 ? (invested / futureValue) * 100 : 100;
+            const returnsPct = 100 - investedPct;
+
+            const invCircle = document.getElementById('sipDonutInvested');
+            const retCircle = document.getElementById('sipDonutReturns');
+            invCircle.setAttribute('stroke-dasharray', `${investedPct} ${100 - investedPct}`);
+            retCircle.setAttribute('stroke-dasharray', `${returnsPct} ${100 - returnsPct}`);
+            retCircle.setAttribute('stroke-dashoffset', `-${investedPct}`);
+        }
+
+        sipAmountSlider.addEventListener('input', () => { sipAmountInput.value = sipAmountSlider.value; calculateSIP(); });
+        sipAmountInput.addEventListener('input', () => { sipAmountSlider.value = sipAmountInput.value; calculateSIP(); });
+        sipRateSlider.addEventListener('input', () => { sipRateInput.value = sipRateSlider.value; calculateSIP(); });
+        sipRateInput.addEventListener('input', () => { sipRateSlider.value = sipRateInput.value; calculateSIP(); });
+        sipYearsSlider.addEventListener('input', () => { sipYearsInput.value = sipYearsSlider.value; calculateSIP(); });
+        sipYearsInput.addEventListener('input', () => { sipYearsSlider.value = sipYearsInput.value; calculateSIP(); });
+
+        // =========================================================================
+        // 5. GST CALCULATOR LOGIC
+        // =========================================================================
+        let gstMode = 'add'; // 'add' or 'remove'
+        let gstRate = 18;
+
+        function setGstMode(mode) {
+            gstMode = mode;
+            const addBtn = document.getElementById('gstAddBtn');
+            const remBtn = document.getElementById('gstRemoveBtn');
+            if (mode === 'add') {
+                addBtn.className = 'py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+                remBtn.className = 'py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+            } else {
+                remBtn.className = 'py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+                addBtn.className = 'py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+            }
+            calculateGST();
+        }
+
+        function setGstRate(rate) {
+            gstRate = rate;
+            document.querySelectorAll('.gst-rate-btn').forEach(btn => {
+                if (Number(btn.dataset.rate) === rate) {
+                    btn.className = 'gst-rate-btn py-2.5 rounded-xl text-sm font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'gst-rate-btn py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition';
+                }
+            });
+            calculateGST();
+        }
+
+        function calculateGST() {
+            const amount = Math.max(0, parseFloat(document.getElementById('gstAmountInput').value) || 0);
+            let netAmount = 0, gstAmount = 0, finalAmount = 0;
+
+            if (gstMode === 'add') {
+                netAmount = amount;
+                gstAmount = (amount * gstRate) / 100;
+                finalAmount = netAmount + gstAmount;
+            } else {
+                finalAmount = amount;
+                netAmount = (amount * 100) / (100 + gstRate);
+                gstAmount = finalAmount - netAmount;
+            }
+
+            const halfTax = gstAmount / 2;
+            const halfRate = gstRate / 2;
+
+            document.getElementById('cgstRateLabel').textContent = halfRate;
+            document.getElementById('sgstRateLabel').textContent = halfRate;
+            document.getElementById('totalGstRateLabel').textContent = gstRate;
+
+            document.getElementById('gstNetOutput').textContent = formatINR(netAmount, 2);
+            document.getElementById('gstCgstOutput').textContent = formatINR(halfTax, 2);
+            document.getElementById('gstSgstOutput').textContent = formatINR(halfTax, 2);
+            document.getElementById('gstTotalTaxOutput').textContent = formatINR(gstAmount, 2);
+            document.getElementById('gstFinalOutput').textContent = formatINR(finalAmount, 2);
+        }
+
+        document.getElementById('gstAmountInput').addEventListener('input', calculateGST);
+
+        // =========================================================================
+        // 6. AGE CALCULATOR LOGIC (EXAM FORMS)
+        // =========================================================================
+        const ageDobInput = document.getElementById('ageDobInput');
+        const ageTargetInput = document.getElementById('ageTargetInput');
+
+        function calculateAge() {
+            const dobVal = ageDobInput.value;
+            const targetVal = ageTargetInput.value;
+            const errBox = document.getElementById('ageErrorBox');
+
+            if (!dobVal || !targetVal) return;
+
+            const dob = new Date(dobVal + 'T00:00:00');
+            const target = new Date(targetVal + 'T00:00:00');
+
+            if (dob > target) {
+                errBox.classList.remove('hidden');
+                return;
+            } else {
+                errBox.classList.add('hidden');
+            }
+
+            let years = target.getFullYear() - dob.getFullYear();
+            let months = target.getMonth() - dob.getMonth();
+            let days = target.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonthLastDay = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+                days += prevMonthLastDay;
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const diffTime = Math.abs(target - dob);
+            const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const totalMonths = years * 12 + months;
+
+            // Next birthday calculation relative to target date
+            let nextBday = new Date(target.getFullYear(), dob.getMonth(), dob.getDate());
+            if (nextBday <= target) {
+                nextBday.setFullYear(target.getFullYear() + 1);
+            }
+            const daysToBday = Math.ceil((nextBday - target) / (1000 * 60 * 60 * 24));
+
+            document.getElementById('ageExactOutput').textContent = `${years} Years, ${months} Months, ${days} Days`;
+            document.getElementById('ageTotalDaysOutput').textContent = totalDays.toLocaleString('en-IN');
+            document.getElementById('ageTotalMonthsOutput').textContent = totalMonths.toLocaleString('en-IN');
+            document.getElementById('ageNextBdayOutput').textContent = daysToBday === 365 || daysToBday === 366 ? 'Today! 🎉' : `${daysToBday} Days`;
+        }
+
+        ageDobInput.addEventListener('change', calculateAge);
+        ageTargetInput.addEventListener('change', calculateAge);
+
+        // =========================================================================
+        // 7. INSTANT QR & UPI PAYMENT QR GENERATOR
+        // =========================================================================
+        let qrMode = 'text';
+
+        function setQrMode(mode) {
+            qrMode = mode;
+            const textBtn = document.getElementById('qrModeTextBtn');
+            const upiBtn = document.getElementById('qrModeUpiBtn');
+            const textFields = document.getElementById('qrTextFields');
+            const upiFields = document.getElementById('qrUpiFields');
+
+            if (mode === 'text') {
+                textBtn.className = 'py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+                upiBtn.className = 'py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+                textFields.classList.remove('hidden');
+                upiFields.classList.add('hidden');
+            } else {
+                upiBtn.className = 'py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+                textBtn.className = 'py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+                upiFields.classList.remove('hidden');
+                textFields.classList.add('hidden');
+            }
+            generateQRCode();
+        }
+
+        function generateQRCode() {
+            const container = document.getElementById('qrcodeContainer');
+            const caption = document.getElementById('qrCaption');
+            container.innerHTML = '';
+
+            let qrData = '';
+            if (qrMode === 'text') {
+                qrData = document.getElementById('qrTextInput').value.trim() || 'https://smarttoolsindia.in';
+                caption.textContent = qrData.length > 45 ? qrData.substring(0, 45) + '...' : qrData;
+            } else {
+                const pa = document.getElementById('qrUpiId').value.trim() || 'shopname@upi';
+                const pn = document.getElementById('qrUpiName').value.trim() || 'Payee';
+                const am = document.getElementById('qrUpiAmount').value.trim();
+
+                qrData = `upi://pay?pa=${encodeURIComponent(pa)}&pn=${encodeURIComponent(pn)}&cu=INR`;
+                if (am && parseFloat(am) > 0) {
+                    qrData += `&am=${encodeURIComponent(am)}`;
+                    caption.textContent = `Pay ₹${am} to ${pn} (${pa})`;
+                } else {
+                    caption.textContent = `UPI Pay to ${pn} (${pa})`;
+                }
+            }
+
+            try {
+                new QRCode(container, {
+                    text: qrData,
+                    width: 180,
+                    height: 180,
+                    colorDark: '#0f172a',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (e) {
+                container.innerHTML = '<p class="text-xs text-red-500">Unable to generate QR. Please shorten text.</p>';
+            }
+        }
+
+        function downloadQRCode() {
+            const container = document.getElementById('qrcodeContainer');
+            const canvas = container.querySelector('canvas');
+            const img = container.querySelector('img');
+            let dataUrl = '';
+
+            if (canvas) {
+                dataUrl = canvas.toDataURL('image/png');
+            } else if (img && img.src) {
+                dataUrl = img.src;
+            }
+
+            if (dataUrl) {
+                const link = document.createElement('a');
+                link.download = qrMode === 'upi' ? 'SmartTools-UPI-QR.png' : 'SmartTools-QR.png';
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+        // =========================================================================
+        // 8. FAQ ACCORDION & LANGUAGE TOGGLE (EN / HI)
+        // =========================================================================
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isHidden = content.classList.contains('hidden');
+            content.classList.toggle('hidden');
+            icon.textContent = isHidden ? '−' : '+';
+        }
+
+        let currentLang = 'en';
+        const translations = {
+            en: {
+                navDeals: 'Best Offers',
+                heroTitle: 'Smart Finance & Daily Utility Calculators',
+                heroSubtitle: 'Fast, accurate, and free Indian calculators for EMI, SIP, GST, Exam Age, and Instant UPI QR Codes.',
+                tabEmi: 'EMI Calculator',
+                tabSip: 'SIP Calculator',
+                tabGst: 'GST Calculator',
+                tabAge: 'Exam Age',
+                tabQr: 'UPI & QR Code',
+                emiTitle: 'Loan EMI Calculator',
+                emiSub: 'Calculate Home Loan, Car Loan, or Personal Loan EMI instantly',
+                sipTitle: 'Mutual Fund SIP Calculator',
+                sipSub: 'Estimate wealth creation through monthly Systematic Investment Plans',
+                gstTitle: 'Indian GST Calculator',
+                gstSub: 'Add or remove GST with automatic CGST & SGST breakdown',
+                ageTitle: 'Age Calculator (For Govt Exam Forms)',
+                ageSub: 'Check exact age for SSC, UPSC, Railway, Banking, and State Exam forms',
+                qrTitle: 'Instant QR & UPI Payment QR Generator',
+                qrSub: 'Create scannable QR codes for Websites, Text, or GPay / PhonePe / Paytm UPI',
+                dealsTitle: 'Recommended Financial & Shopping Offers'
+            },
+            hi: {
+                navDeals: 'बेस्ट ऑफर्स',
+                heroTitle: 'स्मार्ट फाइनेंस और डेली कैलकुलेटर',
+                heroSubtitle: 'EMI, SIP, GST, सरकारी परीक्षा उम्र और UPI QR कोड के लिए तेज़ और 100% फ्री भारतीय टूल्स।',
+                tabEmi: 'EMI कैलकुलेटर',
+                tabSip: 'SIP कैलकुलेटर',
+                tabGst: 'GST कैलकुलेटर',
+                tabAge: 'उम्र (Exam Age)',
+                tabQr: 'UPI और QR कोड',
+                emiTitle: 'लोन EMI कैलकुलेटर',
+                emiSub: 'होम लोन, कार लोन या पर्सनल लोन की मासिक किस्त तुरंत जानें',
+                sipTitle: 'म्यूचुअल फंड SIP कैलकुलेटर',
+                sipSub: 'मासिक निवेश (SIP) से भविष्य में बनने वाले फंड का अनुमान लगाएं',
+                gstTitle: 'भारतीय GST कैलकुलेटर',
+                gstSub: 'CGST और SGST के साथ आसानी से GST जोड़ें या हटाएं',
+                ageTitle: 'उम्र कैलकुलेटर (सरकारी फॉर्म के लिए)',
+                ageSub: 'SSC, UPSC, रेलवे और बैंकिंग फॉर्म के लिए सटीक उम्र निकालें',
+                qrTitle: 'इंस्टेंट QR और UPI पेमेंट QR जनरेटर',
+                qrSub: 'वेबसाइट, टेक्स्ट या GPay / PhonePe / Paytm के लिए QR कोड बनाएं',
+                dealsTitle: 'बेस्ट फाइनेंशियल और शॉपिंग ऑफर्स'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            const dict = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.getElementById('langBadgeEN').className = currentLang === 'en' ? 'text-indigo-600 font-bold' : 'text-slate-500';
+            document.getElementById('langBadgeHI').className = currentLang === 'hi' ? 'text-indigo-600 font-bold' : 'text-slate-500';
+        }
+
+        // =========================================================================
+        // 9. LEGAL & OWNER GUIDE MODALS
+        // =========================================================================
+        const modalContent = {
+            about: {
+                title: 'About SmartTools India',
+                body: `<p><strong>SmartTools India</strong> is a free online utility platform built to simplify daily financial and calculation tasks for Indian students, professionals, and small business owners.</p>
+                       <p>Our tools run 100% locally in your browser for instant speed and complete privacy.</p>`
+            },
+            privacy: {
+                title: 'Privacy Policy',
+                body: `<p>At SmartTools India, your privacy is our priority. We do not collect, store, or share any personal financial numbers, dates of birth, or UPI IDs entered into our calculators.</p>
+                       <p><strong>Cookies & Advertising:</strong> We may use third-party advertising partners such as Google AdSense, which use cookies to serve relevant ads based on your prior visits. You can manage ad preferences in your Google Account settings.</p>`
+            },
+            disclaimer: {
+                title: 'Disclaimer',
+                body: `<p>All calculations provided by SmartTools India (EMI, SIP, GST, Age) are for informational and educational purposes only. Actual bank EMIs or mutual fund returns may vary based on lender policies and market conditions.</p>
+                       <p><strong>Affiliate Disclosure:</strong> Some links in our "Recommended Offers" section are affiliate links. If you sign up or make a purchase through them, we may earn a small commission at no extra cost to you.</p>`
+            },
+            contact: {
+                title: 'Contact Us',
+                body: `<p>Have a suggestion, found a bug, or want to partner with us? Reach out anytime:</p>
+                       <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 font-medium text-slate-800">
+                         📧 Email: <span class="text-indigo-600">contact@smarttoolsindia.in</span><br>
+                         📍 Location: India
+                       </div>
+                       <p class="text-xs text-slate-400">(Owner: Replace this email with your own Gmail/Business email in the HTML code.)</p>`
+            },
+            owner: {
+                title: '💡 Owner Guide: Income Kaise Shuru Karein?',
+                body: `<div class="space-y-3">
+                        <p class="font-semibold text-emerald-700 bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                            Is website se aap 2 tariko se income kar sakte hain: <strong>Google AdSense</strong> aur <strong>Affiliate Marketing</strong>.
+                        </p>
+                        <ol class="list-decimal pl-5 space-y-2 text-slate-700">
+                            <li><strong>Free Hosting:</strong> Is <code>index.html</code> file ko <strong>Netlify Drop</strong>, <strong>GitHub Pages</strong>, ya <strong>Cloudflare Pages</strong> par bilkul free upload karein aur apna custom domain (.in / .com) connect karein.</li>
+                            <li><strong>Google AdSense Setup:</strong> Code mein <code>AD SLOT 1</code>, <code>AD SLOT 2</code>, aur <code>AD SLOT 3</code> search karein. AdSense approve hone ke baad wahan apna <code>&lt;ins class="adsbygoogle"&gt;</code> code paste kar dein.</li>
+                            <li><strong>Affiliate Links Setup:</strong> Code mein <code>AFFILIATE LINK 1</code>, <code>2</code>, aur <code>3</code> search karein aur wahan apna <strong>Amazon Associates</strong>, <strong>EarnKaro</strong>, ya <strong>Demat Referral</strong> link paste kar dein.</li>
+                            <li><strong>Traffic Kaise Layein:</strong> WhatsApp groups, Instagram Reels, aur YouTube Shorts par "Free UPI QR" ya "Exam Age Calculator" share karein!</li>
+                        </ol>
+                       </div>`
+            }
+        };
+
+        function openModal(type) {
+            const data = modalContent[type];
+            if (!data) return;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBody').innerHTML = data.body;
+            const modal = document.getElementById('infoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'infoModal') closeModal();
+        }
+
+        // =========================================================================
+        // 10. INITIALIZATION ON PAGE LOAD
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set today's date for Age Calculator target date
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            ageTargetInput.value = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('footerYear').textContent = yyyy;
+
+            // Run initial calculations
+            calculateEMI();
+            calculateSIP();
+            calculateGST();
+            calculateAge();
+            generateQRCode();
+        });
+    </script>
+</body>
+</html>
